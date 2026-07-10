@@ -1,0 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+using TrainingManagementSystem.Models;
+
+namespace TrainingManagementSystem.Data;
+
+public class ApplicationDbContext : DbContext
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<Department> Departments { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<Instructor> Instructors { get; set; }
+    public DbSet<Course> Courses { get; set; }
+    public DbSet<TrainingSchedule> TrainingSchedules { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<TrainingSchedule>()
+            .HasOne(schedule => schedule.Instructor)
+            .WithMany(instructor => instructor.TrainingSchedules)
+            .HasForeignKey(schedule => schedule.InstructorId)
+            .OnDelete(DeleteBehavior.NoAction);
+    }
+}
