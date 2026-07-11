@@ -45,6 +45,7 @@ public class CoursesController : Controller
         return View(course);
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create()
     {
         await LoadDepartmentsAsync();
@@ -52,6 +53,7 @@ public class CoursesController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("CourseCode,CourseName,Description,DurationHours,DepartmentId")] Course course)
     {
@@ -70,6 +72,7 @@ public class CoursesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -88,6 +91,7 @@ public class CoursesController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("CourseId,CourseCode,CourseName,Description,DurationHours,DepartmentId")] Course course)
     {
@@ -111,6 +115,7 @@ public class CoursesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -131,6 +136,7 @@ public class CoursesController : Controller
     }
 
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {

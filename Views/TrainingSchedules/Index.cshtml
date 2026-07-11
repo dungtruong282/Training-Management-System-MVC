@@ -4,7 +4,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1>Quản lý lịch đào tạo</h1>
-    <a asp-action="Create" class="btn btn-primary">Thêm lịch đào tạo</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Thêm lịch đào tạo</a>
+    }
 </div>
 
 @if (TempData["SuccessMessage"] != null)
@@ -37,8 +40,11 @@
                     <td>@Html.DisplayFor(modelItem => item.Notes)</td>
                     <td class="text-nowrap">
                         <a asp-action="Details" asp-route-id="@item.TrainingScheduleId" class="btn btn-info btn-sm">Chi tiết</a>
-                        <a asp-action="Edit" asp-route-id="@item.TrainingScheduleId" class="btn btn-warning btn-sm">Sửa</a>
-                        <a asp-action="Delete" asp-route-id="@item.TrainingScheduleId" class="btn btn-danger btn-sm">Xóa</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.TrainingScheduleId" class="btn btn-warning btn-sm">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@item.TrainingScheduleId" class="btn btn-danger btn-sm">Xóa</a>
+                        }
                     </td>
                 </tr>
             }

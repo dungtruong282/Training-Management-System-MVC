@@ -8,6 +8,8 @@ public static class IdentitySeedData
     private static readonly string[] Roles = ["Admin", "Employee"];
     private const string AdminEmail = "admin@tms.local";
     private const string AdminPassword = "Admin123!";
+    private const string EmployeeEmail = "employee@tms.local";
+    private const string EmployeePassword = "Employee123!";
 
     public static async Task InitializeAsync(IServiceProvider services)
     {
@@ -41,6 +43,26 @@ public static class IdentitySeedData
         {
             var roleResult = await userManager.AddToRoleAsync(admin, "Admin");
             EnsureSucceeded(roleResult, "Không thể gán vai trò Admin");
+        }
+
+        var employee = await userManager.FindByEmailAsync(EmployeeEmail);
+        if (employee == null)
+        {
+            employee = new ApplicationUser
+            {
+                UserName = EmployeeEmail,
+                Email = EmployeeEmail,
+                EmailConfirmed = true
+            };
+
+            var createResult = await userManager.CreateAsync(employee, EmployeePassword);
+            EnsureSucceeded(createResult, "Không thể tạo tài khoản Employee mặc định");
+        }
+
+        if (!await userManager.IsInRoleAsync(employee, "Employee"))
+        {
+            var roleResult = await userManager.AddToRoleAsync(employee, "Employee");
+            EnsureSucceeded(roleResult, "Không thể gán vai trò Employee");
         }
     }
 

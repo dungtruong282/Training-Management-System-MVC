@@ -46,6 +46,7 @@ public class UsersController : Controller
         return View(user);
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create()
     {
         await LoadDropdownsAsync();
@@ -53,6 +54,7 @@ public class UsersController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("EmployeeCode,FullName,Email,PhoneNumber,Role,DepartmentId")] User user)
     {
@@ -71,6 +73,7 @@ public class UsersController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -89,6 +92,7 @@ public class UsersController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("UserId,EmployeeCode,FullName,Email,PhoneNumber,Role,DepartmentId")] User user)
     {
@@ -112,6 +116,7 @@ public class UsersController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -132,6 +137,7 @@ public class UsersController : Controller
     }
 
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {

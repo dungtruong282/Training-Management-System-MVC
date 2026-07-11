@@ -19,6 +19,9 @@
     <dd class="col-sm-9">@Html.DisplayFor(model => model.Notes)</dd>
 </dl>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.TrainingScheduleId" class="btn btn-warning">Sửa</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.TrainingScheduleId" class="btn btn-warning">Sửa</a>
+    }
     <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
 </div>

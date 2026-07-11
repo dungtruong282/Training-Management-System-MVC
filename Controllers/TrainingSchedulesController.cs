@@ -43,6 +43,7 @@ public class TrainingSchedulesController : Controller
         return View(schedule);
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create()
     {
         await LoadDropdownsAsync();
@@ -50,6 +51,7 @@ public class TrainingSchedulesController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("CourseId,InstructorId,StartDateTime,EndDateTime,Location,Notes")] TrainingSchedule schedule)
     {
@@ -67,6 +69,7 @@ public class TrainingSchedulesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -85,6 +88,7 @@ public class TrainingSchedulesController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("TrainingScheduleId,CourseId,InstructorId,StartDateTime,EndDateTime,Location,Notes")] TrainingSchedule schedule)
     {
@@ -107,6 +111,7 @@ public class TrainingSchedulesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -124,6 +129,7 @@ public class TrainingSchedulesController : Controller
     }
 
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
