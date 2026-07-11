@@ -1,0 +1,21 @@
+@model Department
+
+@{
+    ViewData["Title"] = "Xóa phòng ban";
+}
+
+<h1>Xóa phòng ban</h1>
+<div class="alert alert-warning">Bạn có chắc chắn muốn xóa phòng ban này không?</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DepartmentCode)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.DepartmentCode)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DepartmentName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.DepartmentName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="DepartmentId" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
