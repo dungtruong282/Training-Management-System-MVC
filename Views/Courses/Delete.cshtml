@@ -1,0 +1,21 @@
+@model Course
+
+@{ ViewData["Title"] = "Xóa khóa học"; }
+
+<h1>Xóa khóa học</h1>
+<div class="alert alert-warning">Bạn có chắc chắn muốn xóa khóa học này không?</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CourseCode)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.CourseCode)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CourseName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.CourseName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DurationHours)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.DurationHours)</dd>
+    <dt class="col-sm-3">Phòng ban</dt>
+    <dd class="col-sm-9">@Model.Department?.DepartmentName</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

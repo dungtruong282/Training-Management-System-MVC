@@ -24,6 +24,7 @@ public class Course
     [Display(Name = "Thời lượng (giờ)")]
     public int DurationHours { get; set; }
 
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn phòng ban.")]
     [Display(Name = "Phòng ban")]
     public int DepartmentId { get; set; }
 

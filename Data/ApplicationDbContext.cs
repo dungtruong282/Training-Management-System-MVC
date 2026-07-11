@@ -25,5 +25,11 @@ public class ApplicationDbContext : DbContext
             .WithMany(instructor => instructor.TrainingSchedules)
             .HasForeignKey(schedule => schedule.InstructorId)
             .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<TrainingSchedule>()
+            .HasOne(schedule => schedule.Course)
+            .WithMany(course => course.TrainingSchedules)
+            .HasForeignKey(schedule => schedule.CourseId)
+            .OnDelete(DeleteBehavior.NoAction);
     }
 }

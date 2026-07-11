@@ -227,7 +227,7 @@ namespace TrainingManagementSystem.Migrations
                     b.HasOne("TrainingManagementSystem.Models.Course", "Course")
                         .WithMany("TrainingSchedules")
                         .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("TrainingManagementSystem.Models.Instructor", "Instructor")

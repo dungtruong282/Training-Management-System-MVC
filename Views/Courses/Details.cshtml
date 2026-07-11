@@ -1,0 +1,22 @@
+@model Course
+
+@{ ViewData["Title"] = "Chi tiết khóa học"; }
+
+<h1>Chi tiết khóa học</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CourseCode)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.CourseCode)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CourseName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.CourseName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DurationHours)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.DurationHours)</dd>
+    <dt class="col-sm-3">Phòng ban</dt>
+    <dd class="col-sm-9">@Model.Department?.DepartmentName</dd>
+</dl>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-warning">Sửa</a>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+</div>
