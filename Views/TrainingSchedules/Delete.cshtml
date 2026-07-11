@@ -1,0 +1,25 @@
+@model TrainingSchedule
+
+@{ ViewData["Title"] = "Xóa lịch đào tạo"; }
+
+<h1>Xóa lịch đào tạo</h1>
+<div class="alert alert-warning">Bạn có chắc chắn muốn xóa lịch đào tạo này không?</div>
+<dl class="row">
+    <dt class="col-sm-3">Khóa học</dt>
+    <dd class="col-sm-9">@Model.Course?.CourseCode - @Model.Course?.CourseName</dd>
+    <dt class="col-sm-3">Giảng viên</dt>
+    <dd class="col-sm-9">@Model.Instructor?.InstructorCode - @Model.Instructor?.FullName</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.StartDateTime)</dt>
+    <dd class="col-sm-9">@Model.StartDateTime.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EndDateTime)</dt>
+    <dd class="col-sm-9">@Model.EndDateTime.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Location)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Location)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Notes)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Notes)</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="TrainingScheduleId" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

@@ -6,9 +6,11 @@ public class TrainingSchedule
 {
     public int TrainingScheduleId { get; set; }
 
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn khóa học.")]
     [Display(Name = "Khóa học")]
     public int CourseId { get; set; }
 
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn giảng viên.")]
     [Display(Name = "Giảng viên")]
     public int InstructorId { get; set; }
 
