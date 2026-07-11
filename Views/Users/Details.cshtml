@@ -1,0 +1,26 @@
+@model User
+
+@{
+    ViewData["Title"] = "Chi tiết người dùng";
+}
+
+<h1>Chi tiết người dùng</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EmployeeCode)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.EmployeeCode)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PhoneNumber)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.PhoneNumber)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Role)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Role)</dd>
+    <dt class="col-sm-3">Phòng ban</dt>
+    <dd class="col-sm-9">@Model.Department?.DepartmentName</dd>
+</dl>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-warning">Sửa</a>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+</div>

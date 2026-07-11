@@ -1,0 +1,25 @@
+@model User
+
+@{
+    ViewData["Title"] = "Xóa người dùng";
+}
+
+<h1>Xóa người dùng</h1>
+<div class="alert alert-warning">Bạn có chắc chắn muốn xóa người dùng này không?</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EmployeeCode)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.EmployeeCode)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Role)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Role)</dd>
+    <dt class="col-sm-3">Phòng ban</dt>
+    <dd class="col-sm-9">@Model.Department?.DepartmentName</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="UserId" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

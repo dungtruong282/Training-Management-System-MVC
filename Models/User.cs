@@ -27,6 +27,13 @@ public class User
     [Display(Name = "Số điện thoại")]
     public string? PhoneNumber { get; set; }
 
+    [Required(ErrorMessage = "Vui lòng chọn vai trò.")]
+    [RegularExpression("^(Admin|Employee)$", ErrorMessage = "Vai trò chỉ được là Admin hoặc Employee.")]
+    [StringLength(20)]
+    [Display(Name = "Vai trò")]
+    public string Role { get; set; } = string.Empty;
+
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn phòng ban.")]
     [Display(Name = "Phòng ban")]
     public int DepartmentId { get; set; }
 
