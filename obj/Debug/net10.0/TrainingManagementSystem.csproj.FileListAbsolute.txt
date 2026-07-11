@@ -277,3 +277,4 @@ C:\Users\PC\Desktop\TrainingManagementMVC\TrainingManagementSystem\bin\Debug\net
 C:\Users\PC\Desktop\TrainingManagementMVC\TrainingManagementSystem\bin\Debug\net10.0\runtimes\win\lib\net9.0\System.Windows.Extensions.dll
 C:\Users\PC\Desktop\TrainingManagementMVC\TrainingManagementSystem\obj\Debug\net10.0\TrainingManagementSystem.csproj.AssemblyReference.cache
 C:\Users\PC\Desktop\TrainingManagementMVC\TrainingManagementSystem\obj\Debug\net10.0\Training.B820EFE8.Up2Date
+C:\Users\PC\Desktop\TrainingManagementMVC\TrainingManagementSystem\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll

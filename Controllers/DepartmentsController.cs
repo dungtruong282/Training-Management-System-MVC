@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TrainingManagementSystem.Data;
@@ -5,6 +6,7 @@ using TrainingManagementSystem.Models;
 
 namespace TrainingManagementSystem.Controllers;
 
+[Authorize]
 public class DepartmentsController : Controller
 {
     private readonly ApplicationDbContext _context;
